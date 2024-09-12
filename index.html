@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Saransa Form Builder</h1>
+
+        <div class="form-controls">
+            <label for="field-type">Field Type:</label>
+            <select id="field-type">
+                <option value="text">Text</option>
+                <option value="number">Number</option>
+                <option value="textarea">Textarea</option>
+                <option value="select">Select</option>
+                <option value="radio">Radio</option>
+                <option value="checkbox">Checkbox</option>
+                <option value="file">File</option>
+                <option value="dateTime">Date/Time</option>
+            </select>
+
+            <label for="field-label">Label:</label>
+            <input type="text" id="field-label">
+
+            <div id="options-container">
+                <label for="field-options">Options (comma-separated):</label>
+                <input type="text" id="field-options" placeholder="Option 1, Option 2">
+            </div>
+
+            <div id="accepts-container">
+                <label for="accepts-options">Accepts (file types, comma-separated):</label>
+                <input type="text" id="accepts-options" placeholder="e.g., .doc, .pdf">
+            </div>
+
+            <label for="is-required">Required:</label>
+            <input type="checkbox" id="is-required">
+
+            <button id="submit-btn" onclick="addField()">Add Field</button>
+            <button id="clear-btn" onclick="clearForm()">Clear Form</button>
+        </div>
+
+        <div class="preview">
+            <h2>Preview</h2>
+            <div id="form-preview" class="scrollable-preview"></div>
+        </div>
+
+        <div class="json-output">
+            <h2>JSON Output</h2>
+            <textarea id="json-output" readonly></textarea>
+            <button onclick="copyJSON()">Copy JSON Form Code</button>
+        </div>
+        <br />
+        <button onclick="toggleImport()">Import Code</button>
+        <div id="import-json" style="display: none;">
+            <h2>Import JSON</h2>
+            <textarea id="import-code" placeholder="Paste JSON here..."></textarea>
+            <button onclick="importJSON()">Import</button>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>
