@@ -8,6 +8,7 @@ const submitButton = document.getElementById('submit-btn');
 const clearButton = document.getElementById('clear-btn');
 const requiredCheckbox = document.getElementById('is-required');
 let editingIndex = -1;
+let generatedKeys = [];
 
 resetForm()
 
@@ -31,6 +32,7 @@ fieldTypeSelect.addEventListener('change', (event) => {
 function addField() {
     const type = fieldTypeSelect.value;
     const label = document.getElementById('field-label').value;
+    const key = document.getElementById('field-key').value;
     const options = document.getElementById('field-options').value.split(',').map(option => option.trim()).filter(option => option);
     const accepts = document.getElementById('accepts-options').value.split(',').map(ext => ext.trim()).filter(ext => ext);
     const isRequired = requiredCheckbox.checked;
@@ -40,7 +42,7 @@ function addField() {
         return;
     }
 
-    const fieldData = { type: type, label: label, isRequired: isRequired };
+    const fieldData = { type: type, label: label, key: key, isRequired: isRequired };
 
     if (options.length > 0 && (type === 'select' || type === 'radio' || type === 'checkbox')) {
         fieldData.options = options.map(option => ({
@@ -175,3 +177,26 @@ function clearForm() {
     updateJSON();
     resetForm();
 }
+
+function generateUniqueKey() {
+    // Get the value from the input field
+    const fieldValue = document.getElementById('field-label').value;
+  
+    // Create a key by using the input value and a timestamp or random value
+    let uniqueKey = fieldValue.trim().replace(/\s+/g, '-').toLowerCase() + '-' + Date.now();
+  
+    // Ensure that the key is unique
+    while (generatedKeys.includes(uniqueKey)) {
+      uniqueKey = fieldValue.trim().replace(/\s+/g, '-').toLowerCase() + '-' + Date.now();
+    }
+  
+    // Add the unique key to the generated keys list
+    generatedKeys.push(uniqueKey);
+
+    // Populate the 'field-key' input with the unique key
+    document.getElementById('field-key').value = uniqueKey;
+  
+    // Return or use the generated unique key
+    console.log('Generated Unique Key:', uniqueKey);
+    return uniqueKey;
+  }
