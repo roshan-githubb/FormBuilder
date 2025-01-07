@@ -106,7 +106,7 @@ function updatePreview() {
 
 function updateJSON() {
     const json = JSON.stringify({
-        label: "New Form",
+        label: document.getElementById("form-name").value,
         formData: formFields
     }, null, 2);
     jsonOutput.value = json;
