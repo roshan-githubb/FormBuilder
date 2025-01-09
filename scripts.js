@@ -3,8 +3,11 @@ const jsonOutput = document.getElementById('json-output');
 const formFields = [];
 const fieldTypeSelect = document.getElementById('field-type');
 const optionsContainer = document.getElementById('options-container');
+const commonCOntainer = document.getElementById('common-container');
+const groupContainer = document.getElementById('group-container');
 const acceptsContainer = document.getElementById('accepts-container');
 const submitButton = document.getElementById('submit-btn');
+const submitContainer = document.getElementById('submit-container');
 const clearButton = document.getElementById('clear-btn');
 const requiredCheckbox = document.getElementById('is-required');
 let editingIndex = -1;
@@ -27,8 +30,81 @@ fieldTypeSelect.addEventListener('change', (event) => {
     } else {
         acceptsContainer.style.display = 'none';
     }
+
+    if (fieldType === 'group'){
+        groupContainer.style.display = 'block'
+        groupContainer.querySelector('input').placeholder = "Enter name for Group";
+
+        commonCOntainer.style.display = "none";
+
+        
+    }
+    else{
+        groupContainer.style.display = "none";
+        commonCOntainer.style.display = "block";
+    }
 });
 
+
+document.getElementById('field-label').addEventListener('change', (event) => {
+    generateUniqueKey()
+})
+
+
+function addFieldGroup() {
+    // Get the container where the new field group will be added
+    const container = document.getElementById('submit-group-container');
+    
+    // Create a new div element to hold the field group
+    const fieldGroup = document.createElement('div');
+    fieldGroup.classList.add('field-group'); // Optional: Add a class for styling
+  
+    // Set the inner HTML of the new div
+    fieldGroup.innerHTML = `
+        <hr>
+        <br />
+      <label for="field-type">Field Type:</label>
+      <select id="field-type">
+        <option value="text">Text</option>
+        <option value="number">Number</option>
+        <option value="textarea">Textarea</option>
+        <option value="select">Select</option>
+        <option value="radio">Radio</option>
+        <option value="checkbox">Checkbox</option>
+        <option value="file">File</option>
+        <option value="dateTime">Date/Time</option>
+        <option value="group">Group</option>
+      </select>
+  
+      <div id="common-container">
+        <label for="field-label">Label:</label>
+        <input type="text" id="field-label">
+        
+        <label for="field-key">Key:</label> 
+        <input type="text" id="field-key">
+        
+        <label for="is-required">Required:</label>
+        <input type="checkbox" id="is-required">
+      </div>
+
+      <hr>
+    `;
+  
+    // Append the new field group to the container
+    container.appendChild(fieldGroup);
+  }
+
+  function readFieldValues() {
+    const fieldGroups = document.querySelectorAll('.field-group');
+    fieldGroups.forEach((group, index) => {
+      const fieldType = group.querySelector('.field-type').value;
+      const fieldLabel = group.querySelector('.field-label').value;
+
+      console.log(`Field Group ${index + 1}:`);
+      console.log(`- Field Type: ${fieldType}`);
+      console.log(`- Field Label: ${fieldLabel}`);
+    });
+}
 function addField() {
     const type = fieldTypeSelect.value;
     const label = document.getElementById('field-label').value;
@@ -122,6 +198,7 @@ function resetForm() {
     fieldTypeSelect.value = 'text';
     optionsContainer.style.display = 'none';
     acceptsContainer.style.display = 'none';
+    groupContainer.style.display = "none";
 }
 
 function editField(index) {
@@ -195,8 +272,30 @@ function generateUniqueKey() {
 
     // Populate the 'field-key' input with the unique key
     document.getElementById('field-key').value = uniqueKey;
+    populateSelectField();
   
     // Return or use the generated unique key
     console.log('Generated Unique Key:', uniqueKey);
     return uniqueKey;
   }
+
+function populateSelectField() {
+    const selectElement = document.getElementById('depends-on');
+
+    // Clear existing options
+    selectElement.innerHTML = '';
+
+    // Create and append a default option
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select a key';
+    selectElement.appendChild(defaultOption);
+
+    // Add each generated key as an option
+    generatedKeys.forEach(key => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = key;
+        selectElement.appendChild(option);
+    });
+}

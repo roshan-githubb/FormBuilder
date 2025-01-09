@@ -143,6 +143,10 @@ textarea#import-code {
     margin-bottom: 10px;
 }
 
+#field-key {
+    margin-top: 1%;
+}
+
 button#submit-btn {
     background-color: #28a745;
 }
