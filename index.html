@@ -10,6 +10,9 @@
     <div class="container">
         <h1>Saransa Form Builder</h1>
 
+        <label for="form-name">Form Name:</label>
+        <input type="text" id="form-name">
+
         <div class="form-controls">
             <label for="field-type">Field Type:</label>
             <select id="field-type">
@@ -21,10 +24,31 @@
                 <option value="checkbox">Checkbox</option>
                 <option value="file">File</option>
                 <option value="dateTime">Date/Time</option>
+                <option value="group">Group</option>
             </select>
 
-            <label for="field-label">Label:</label>
-            <input type="text" id="field-label">
+            <div id="common-container">
+              <label for="field-label">Label:</label>
+              <input type="text" id="field-label">
+              
+              <label for="field-key">Key:</label> 
+              <input type="text" id="field-key">
+              <label for="is-required">Required:</label>
+              <input type="checkbox" id="is-required">
+            </div>
+
+            
+
+            <div id="group-container">
+              <label for="group-name">Group Name:</label>
+              <input type="text" id="group-name">
+              <label for="depends-on">Depends on:</label>
+              <select type="text" id="depends-on"> </select>
+
+              <div id="submit-group-container">
+                <button id="add-group-field" onclick="addFieldGroup()">Add Group Field</button>
+              </div>
+            </div>
 
             <div id="options-container">
                 <label for="field-options">Options (comma-separated):</label>
@@ -36,11 +60,15 @@
                 <input type="text" id="accepts-options" placeholder="e.g., .doc, .pdf">
             </div>
 
-            <label for="is-required">Required:</label>
-            <input type="checkbox" id="is-required">
+            
 
-            <button id="submit-btn" onclick="addField()">Add Field</button>
-            <button id="clear-btn" onclick="clearForm()">Clear Form</button>
+            
+
+            <div id="submit-container">
+              <button id="submit-btn" onclick="addField()">Add Field</button>
+              <button id="clear-btn" onclick="clearForm()">Clear Form</button>
+            </div>
+
         </div>
 
         <div class="preview">
