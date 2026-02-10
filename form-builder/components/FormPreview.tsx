@@ -6,6 +6,7 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import React from 'react';
 import { saveResponseToStorage, FormResponse } from '@/utils/storage';
 import SuccessModal from './SuccessModal';
+import ErrorModal from './ErrorModal';
 
 
 const RenderFormattedText = ({ text, className }: { text: string; className?: string }) => {
@@ -49,6 +50,8 @@ export default function FormPreview({ formData, onClose }: FormPreviewProps) {
   const [formKey, setFormKey] = useState(0); 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [submittedResponseId, setSubmittedResponseId] = useState('');
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [missingFields, setMissingFields] = useState<string[]>([]);
   const totalSections = formData.formData.length;
   const currentSection = formData.formData[currentSectionIndex];
   
@@ -160,6 +163,45 @@ export default function FormPreview({ formData, onClose }: FormPreviewProps) {
   };
 
   const handleSubmit = () => {
+    const missingFields: string[] = [];
+    
+    formData.formData.forEach((group, groupIndex) => {
+      group.fields.forEach(field => {
+        if (field.type === 'title' || field.type === 'image' || field.type === 'video') {
+          return;
+        }
+        
+        if (field.isRequired) {
+          if (group.isRepeatable) {
+            const instances = sectionInstances[group.key] || 1;
+            for (let i = 0; i < instances; i++) {
+              const fieldKey = `${field.key}-instance-${i}`;
+              const value = responses[fieldKey];
+              
+              if (value === undefined || value === null || value === '' || 
+                  (Array.isArray(value) && value.length === 0)) {
+                missingFields.push(`${group.label || `Section ${groupIndex + 1}`}: ${field.label}`);
+              }
+            }
+          } else {
+            const fieldKey = `${field.key}-instance-0`;
+            const value = responses[fieldKey];
+            
+            if (value === undefined || value === null || value === '' || 
+                (Array.isArray(value) && value.length === 0)) {
+              missingFields.push(`${group.label || `Section ${groupIndex + 1}`}: ${field.label}`);
+            }
+          }
+        }
+      });
+    });
+    
+    if (missingFields.length > 0) {
+      setMissingFields(missingFields);
+      setShowErrorModal(true);
+      return;
+    }
+    
     const groupedResponse = {
       label: formData.label,
       formData: formData.formData.map(group => {
@@ -719,6 +761,12 @@ export default function FormPreview({ formData, onClose }: FormPreviewProps) {
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}
         responseId={submittedResponseId}
+      />
+
+      <ErrorModal
+        isOpen={showErrorModal}
+        onClose={() => setShowErrorModal(false)}
+        missingFields={missingFields}
       />
     </>
   );
