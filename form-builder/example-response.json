@@ -1,0 +1,135 @@
+{
+  "label": "Tourism Survey Form",
+  "formData": [
+    {
+      "key": "Description-contact-group",
+      "type": "group",
+      "label": "We appreciate your time in filling out this short survey. Your responses will help us improve tourism experiences in Nepal.",
+      "value": {},
+      "isRepeatable": false
+    },
+    {
+      "key": "basic-information-group",
+      "type": "group",
+      "label": "Basic Information",
+      "value": {
+        "name": {
+          "key": "name",
+          "type": "text",
+          "label": "Name (Optional)",
+          "value": "Ayushman",
+          "isRequired": false
+        },
+        "location": {
+          "key": "location",
+          "type": "text",
+          "label": "Your Location (City/District)",
+          "value": "Kolkata",
+          "isRequired": true
+        },
+        "age-group": {
+          "key": "age-group",
+          "type": "radio",
+          "label": "Age Group",
+          "value": "18-25",
+          "isRequired": true
+        },
+        "blood-group": {
+          "key": "blood-group",
+          "type": "select",
+          "label": "Blood Group",
+          "value": "O+",
+          "isRequired": false
+        },
+        "traveled-nepal": {
+          "key": "traveled-nepal",
+          "type": "radio",
+          "label": "Have you traveled within Nepal in the last year?",
+          "value": "yes",
+          "isRequired": true
+        }
+      },
+      "isRepeatable": false
+    },
+    {
+      "key": "tourism-preferences-group",
+      "type": "group",
+      "label": "Tourism Preferences & Awareness",
+      "value": {
+        "other-tourism-type": {
+          "key": "other-tourism-type",
+          "type": "text",
+          "label": "If you selected 'Others', please specify:",
+          "value": null,
+          "isRequired": false
+        },
+        "other-travel-factors": {
+          "key": "other-travel-factors",
+          "type": "text",
+          "label": "If you selected 'Others', please specify:",
+          "value": null,
+          "isRequired": false
+        },
+        "tourism-improvements": {
+          "key": "tourism-improvements",
+          "type": "textarea",
+          "label": "What improvements would you like to see in Nepal's tourism sector?",
+          "value": "Tower Connectivity ",
+          "isRequired": false
+        },
+        "preferred-tourism-type": {
+          "key": "preferred-tourism-type",
+          "type": "checkbox",
+          "label": "What type of tourism do you prefer? (Select all that apply)",
+          "value": [
+            "adventure"
+          ],
+          "isRequired": false
+        },
+        "tourist-places-visited": {
+          "key": "tourist-places-visited",
+          "type": "checkbox",
+          "label": "Which tourist places in Nepal have you visited or heard of?",
+          "value": [
+            "A",
+            "B"
+          ],
+          "isRequired": false
+        },
+        "travel-influence-factors": {
+          "key": "travel-influence-factors",
+          "type": "checkbox",
+          "label": "What factors influence your travel decisions the most?",
+          "value": [
+            "accessibility_transportation",
+            "reviews_recommendations"
+          ],
+          "isRequired": false
+        }
+      },
+      "isRepeatable": false
+    },
+    {
+      "key": "feedback-contact-group",
+      "type": "group",
+      "label": "Feedback & Contact",
+      "value": {
+        "contact-info": {
+          "key": "contact-info",
+          "type": "text",
+          "label": "If Yes, provide email/contact:",
+          "value": "ayushmankumar7@gmail.com",
+          "isRequired": false
+        },
+        "receive-updates": {
+          "key": "receive-updates",
+          "type": "radio",
+          "label": "Would you like to receive updates on new travel opportunities?",
+          "value": "yes",
+          "isRequired": true
+        }
+      },
+      "isRepeatable": false
+    }
+  ]
+}

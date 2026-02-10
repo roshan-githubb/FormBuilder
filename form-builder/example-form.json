@@ -1,0 +1,114 @@
+{
+  "label": "Gai-Jatra Comedy and Satire Competition Registration Form",
+  "description": "Organized by: Yathartha Khabar\nEvent Date: August, 2025\nExpected Audience: Up to 250 & More participants\nTo register, please complete the form and ensure you have downloaded Yathartha Khabar and Saransa.",
+  "formData": [
+    {
+      "key": "personal-details",
+      "type": "group",
+      "label": "Section 1: Personal Details",
+      "isRepeatable": false,
+      "fields": [
+        {
+          "key": "full-name",
+          "type": "text",
+          "label": "Full Name",
+          "isRequired": true
+        },
+        {
+          "key": "stage-name",
+          "type": "text",
+          "label": "Stage/Performance Name (Optional)",
+          "isRequired": false
+        },
+        {
+          "key": "age",
+          "type": "number",
+          "label": "Age",
+          "isRequired": true
+        },
+        {
+          "key": "gender",
+          "type": "radio",
+          "label": "Gender",
+          "isRequired": true,
+          "options": [
+            {
+              "label": "Male",
+              "value": "male"
+            },
+            {
+              "label": "Female",
+              "value": "female"
+            },
+            {
+              "label": "Other",
+              "value": "other"
+            },
+            {
+              "label": "Prefer not to say",
+              "value": "prefer-not"
+            }
+          ]
+        },
+        {
+          "key": "email",
+          "type": "text",
+          "label": "Email Address",
+          "isRequired": true
+        },
+        {
+          "key": "phone",
+          "type": "text",
+          "label": "Phone Number",
+          "isRequired": true
+        },
+        {
+          "key": "city-district",
+          "type": "text",
+          "label": "City/District",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "key": "agreement-section",
+      "type": "group",
+      "label": "Section 3: Agreement",
+      "isRepeatable": false,
+      "fields": [
+        {
+          "key": "event-attendance",
+          "type": "radio",
+          "label": "Do you agree to attend the event on Stand-Up comedy if selected?",
+          "isRequired": true,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ]
+        },
+        {
+          "key": "media-consent",
+          "type": "radio",
+          "label": "Do you give consent for your video/photos to be used for promotional purposes?",
+          "isRequired": true,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
