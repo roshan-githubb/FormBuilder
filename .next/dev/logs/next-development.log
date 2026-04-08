@@ -1,0 +1,5 @@
+[00:00:14.093] Server  LOG     ✓ Ready in 10.3s
+[00:03:01.091] Server  LOG     ○ Compiling / ...
+[00:03:24.921] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:22:52.956] Browser LOG     Form responses (grouped): {"formData":[{"isRepeatable":false,"key":"group-1770780824541-mo48kv31i","label":"Personal Details","type":"group","value":{"field-1770781906539-srk5kgzmw":{"isRequired":false,"key":"field-1770781906539-srk5kgzmw","label":"Name:","type":"text","value":"Roshan Budhathoki"},"field-1770781915329-48nzho4vr":{"isRequired":false,"key":"field-1770781915329-48nzho4vr","label":"Gender:","type":"radio","value":"male"}}}],"label":"Social Media Survey"}
+[00:22:52.957] Browser LOG     Form responses (flat): {"field-1770781906539-srk5kgzmw-instance-0":"Roshan Budhathoki","field-1770781915329-48nzho4vr-instance-0":"male"}
